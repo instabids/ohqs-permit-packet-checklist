@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate bundled OHQS v1.16.0 snapshots and checklist HTML
+      - name: Validate bundled OHQS v1.17.0 snapshots and checklist HTML
         run: python3 tests/validate_permit_checklist.py
       - name: Parse embedded checklist JavaScript syntax
         run: |

@@ -5,13 +5,13 @@
 
 > **Live Utility:** [instabids.github.io/ohqs-permit-packet-checklist](https://instabids.github.io/ohqs-permit-packet-checklist/)
 
-A zero-dependency, zero-cookie, 100% client-side **City Permit Submittal Packet & Inspection Sequence Checklist** built on **Open Home Quote Standard (OHQS) `v1.16.0`**.
+A zero-dependency, zero-cookie, 100% client-side **City Permit Submittal Packet & Inspection Sequence Checklist** built on **Open Home Quote Standard (OHQS) `v1.17.0`**.
 
-Homeowners, contractors, HOA boards, and AI assistants can pick any of the **77 published municipal `.gov` permit overlays across 45 U.S. states + Washington, D.C. (`63` cities)** alongside all **91 OHQS `v1.16.0` residential trade packs** to organize a complete pre-submittal packet and inspection sequence offline.
+Homeowners, contractors, HOA boards, and AI assistants can pick any of the **77 published municipal `.gov` permit overlays across 45 U.S. states + Washington, D.C. (`63` cities)** alongside all **95 OHQS `v1.17.0` residential trade packs** to organize a complete pre-submittal packet and inspection sequence offline.
 
 ## Key Capabilities
 
-1. **Jurisdiction & Trade Picker (`77` Overlays · `45` States + DC · `91` Trade Packs):** Filter by U.S. state/DC, city, or trade slug, with instant English / Español (`EN`/`ES`) permit summary toggle and linked OHQS trade scope references.
+1. **Jurisdiction & Trade Picker (`77` Overlays · `45` States + DC · `95` Trade Packs):** Filter by U.S. state/DC, city, or trade slug, with instant English / Español (`EN`/`ES`) permit summary toggle and linked OHQS trade scope references.
 2. **Primary-Source `.gov` Rules & Provenance:** Displays the local building department, ordinance or permit packet title, technical rules, restricted areas, verbatim primary-source excerpts, official HTTPS `.gov` URLs, SHA-256 capture digests, and verbatim informational disclaimers.
 3. **Interactive Submittal Packet & Rough/Final Inspection Sequence:** Mark required municipal submittal documents ready, add custom local paperwork lines, and walk through standard residential permit & inspection milestones — strictly zero invented fees or dollar figures.
 4. **Offline Exports:** Print / Save as PDF (`@media print`), download a structured Markdown packet (`.md`), or export a JSON packet snapshot (`.json`) directly in the browser with zero cookies, zero browser storage, and zero external requests.
@@ -40,4 +40,4 @@ python3 -m http.server 8080 --directory site
 ## License
 
 - Application code & validation tests: [MIT License](LICENSE) — © 2026 InstaBids Labs, Inc.
-- Bundled OHQS `v1.16.0` public snapshots (`site/*.json`): [CC BY 4.0](DATA-LICENSE.md)
+- Bundled OHQS `v1.17.0` public snapshots (`site/*.json`): [CC BY 4.0](DATA-LICENSE.md)

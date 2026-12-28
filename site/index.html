@@ -6,7 +6,7 @@
     <title>OHQS City Permit Submittal Packet &amp; Inspection Sequence Checklist — InstaBids Open Source</title>
     <meta
       name="description"
-      content="Zero-dependency, zero-cookie client-side City Permit Submittal Packet & Inspection Sequence Checklist built on OHQS v1.16.0 (77 published .gov overlays across 45 U.S. states + DC and 91 trade packs)."
+      content="Zero-dependency, zero-cookie client-side City Permit Submittal Packet & Inspection Sequence Checklist built on OHQS v1.17.0 (77 published .gov overlays across 45 U.S. states + DC and 95 trade packs)."
     />
     <link rel="canonical" href="https://instabids.github.io/ohqs-permit-packet-checklist/" />
     <style>
@@ -231,10 +231,10 @@
   <body>
     <header class="hero">
       <div class="wrap">
-        <p class="eyebrow">InstaBids Open Source · OHQS v1.16.0 · Zero Cookies · Zero Storage</p>
+        <p class="eyebrow">InstaBids Open Source · OHQS v1.17.0 · Zero Cookies · Zero Storage</p>
         <h1>City Permit Submittal Packet &amp; Inspection Sequence Checklist</h1>
         <p class="lead">
-          Select any of 77 published municipal .gov residential permit overlays across 45 U.S. states + Washington, D.C. (63 cities) and 91 OHQS v1.16.0 trade packs to assemble an offline permit submittal packet and rough-in / final inspection sequence. Verbatim primary-source .gov citations and SHA-256 capture digests — strictly zero invented fees or prices and zero personal data stored.
+          Select any of 77 published municipal .gov residential permit overlays across 45 U.S. states + Washington, D.C. (63 cities) and 95 OHQS v1.17.0 trade packs to assemble an offline permit submittal packet and rough-in / final inspection sequence. Verbatim primary-source .gov citations and SHA-256 capture digests — strictly zero invented fees or prices and zero personal data stored.
         </p>
         <div class="hero-links no-print">
           <a class="btn primary" href="https://instabids.ai/us/building-permits" rel="nofollow noopener noreferrer">U.S. Building Permits Hub</a>
@@ -249,7 +249,7 @@
       <section class="panel no-print" aria-label="Jurisdiction and overlay selector">
         <h2>1. Pick U.S. Jurisdiction, City Permit Overlay &amp; Trade Pack</h2>
         <p class="sub">
-          Everything runs locally from bundled OHQS v1.16.0 CC BY 4.0 snapshots. Zero cookies, zero browser storage, zero external network requests.
+          Everything runs locally from bundled OHQS v1.17.0 CC BY 4.0 snapshots. Zero cookies, zero browser storage, zero external network requests.
         </p>
         <div class="controls-grid">
           <label class="field">
@@ -261,7 +261,7 @@
             <select id="overlay-select"></select>
           </label>
           <label class="field">
-            Linked OHQS Trade Scope Pack (91 Packs)
+            Linked OHQS Trade Scope Pack (95 Packs)
             <select id="pack-select"></select>
           </label>
           <label class="field">
@@ -329,7 +329,7 @@
           <ul id="rules-list" class="bullet-list"></ul>
           <h3 style="margin:0.85rem 0 0.3rem;font-size:0.94rem;">Prohibited / Restricted Areas</h3>
           <ul id="prohibited-list" class="bullet-list"></ul>
-          <h3 style="margin:0.85rem 0 0.3rem;font-size:0.94rem;">Linked OHQS v1.16.0 Trade Scope Context</h3>
+          <h3 style="margin:0.85rem 0 0.3rem;font-size:0.94rem;">Linked OHQS v1.17.0 Trade Scope Context</h3>
           <ul id="scope-list" class="bullet-list"></ul>
         </section>
 
@@ -680,7 +680,7 @@
           planned_or_done: state.inspectionDone.has(ov.overlay_id + "::insp::" + st.id)
         }));
         return {
-          standard: "OHQS v1.16.0",
+          standard: "OHQS v1.17.0",
           tool: "ohqs-permit-packet-checklist",
           project_ref: els.projectRef.value.trim() || (ov.city + ", " + ov.state + " — " + ov.trade_slug),
           overlay_id: ov.overlay_id,
@@ -717,7 +717,7 @@
       function exportMarkdown() {
         const d = buildPayload();
         const lines = [
-          "# OHQS v1.16.0 Permit Packet Checklist — " + d.project_ref,
+          "# OHQS v1.17.0 Permit Packet Checklist — " + d.project_ref,
           "",
           "- **Jurisdiction:** " + d.city + ", " + d.state + " (" + d.county + ")",
           "- **Building Department:** " + d.department,
