@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OHQS City Permit Submittal Packet &amp; Inspection Sequence Checklist — InstaBids Open Source</title>
+    <meta
+      name="description"
+      content="Zero-dependency, zero-cookie client-side City Permit Submittal Packet & Inspection Sequence Checklist built on OHQS v1.7.0 (57 published .gov overlays across 35 U.S. states + DC and 47 trade packs)."
+    />
+    <link rel="canonical" href="https://instabids.github.io/ohqs-permit-packet-checklist/" />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --accent: #0f766e;
+        --accent-soft: #f0fdfa;
+        --hero-bg: #0f172a;
+        --hero-ink: #f8fafc;
+        --ok-bg: #dcfce7;
+        --ok-ink: #166534;
+        --warn-bg: #fef3c7;
+        --warn-ink: #92400e;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      header.hero {
+        background: var(--hero-bg);
+        color: var(--hero-ink);
+        padding: 2rem 1.25rem 1.75rem;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+      .eyebrow {
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #5eead4;
+        font-weight: 700;
+        margin: 0 0 0.35rem;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: 1.8rem;
+        letter-spacing: -0.02em;
+      }
+      .lead {
+        margin: 0 0 1rem;
+        color: #cbd5e1;
+        max-width: 82ch;
+        font-size: 0.96rem;
+      }
+      .hero-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+      }
+      .btn, a.btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.48rem 0.9rem;
+        border-radius: 8px;
+        border: 1px solid #334155;
+        background: #1e293b;
+        color: #f8fafc;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn.primary, a.btn.primary {
+        background: #14b8a6;
+        border-color: #14b8a6;
+        color: #042f2e;
+      }
+      .btn.light {
+        background: #ffffff;
+        color: var(--ink);
+        border-color: #cbd5e1;
+      }
+      .btn.light:hover { background: #f1f5f9; }
+      main { padding: 1.5rem 1.25rem 3rem; }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.15rem 1.25rem;
+        margin-bottom: 1.25rem;
+      }
+      .panel h2 { margin: 0 0 0.45rem; font-size: 1.15rem; }
+      .sub { margin: 0 0 0.85rem; color: var(--muted); font-size: 0.88rem; }
+      .controls-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 0.85rem;
+        align-items: end;
+      }
+      label.field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      select, input[type="text"], textarea {
+        width: 100%;
+        padding: 0.5rem 0.65rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        background: #fff;
+        color: var(--ink);
+        font-family: inherit;
+      }
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+      }
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.85rem 1rem;
+      }
+      .metric strong { display: block; font-size: 1.32rem; }
+      .metric span { font-size: 0.8rem; color: var(--muted); }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.85rem;
+      }
+      .toolbar-group { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        gap: 1.15rem;
+      }
+      .checklist {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+      .checklist li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.55rem;
+        font-size: 0.87rem;
+        padding: 0.5rem 0.65rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #fcfdff;
+      }
+      .checklist input[type="checkbox"] { margin-top: 0.22rem; flex-shrink: 0; }
+      .item-meta { font-size: 0.76rem; color: var(--muted); margin-top: 0.2rem; }
+      .quote-box {
+        border-left: 3px solid var(--accent);
+        background: #f8fafc;
+        padding: 0.55rem 0.75rem;
+        margin: 0.5rem 0;
+        font-size: 0.84rem;
+        color: #1e293b;
+      }
+      .bullet-list {
+        margin: 0.4rem 0 0;
+        padding-left: 1.2rem;
+        font-size: 0.85rem;
+      }
+      .bullet-list li { margin-bottom: 0.3rem; }
+      .bullet-list a { color: var(--accent); word-break: break-all; }
+      .sha-list {
+        margin: 0.55rem 0 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.74rem;
+        color: var(--muted);
+        word-break: break-all;
+      }
+      .disclaimer {
+        background: var(--accent-soft);
+        border: 1px solid #99f6e4;
+        border-radius: 8px;
+        padding: 0.75rem 0.9rem;
+        font-size: 0.82rem;
+        color: #134e4a;
+        margin-top: 0.85rem;
+      }
+      .add-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.8rem;
+      }
+      .add-row input { flex: 1 1 260px; }
+      footer {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.83rem;
+        color: var(--muted);
+      }
+      footer a { color: var(--accent); }
+      @media print {
+        header.hero { background: #ffffff; color: #0f172a; border-bottom: 2px solid #0f172a; padding: 0.75rem 0; }
+        .lead, .eyebrow { color: #334155; }
+        .no-print { display: none !important; }
+        .panel { break-inside: avoid; border-color: #cbd5e1; }
+        body { background: #ffffff; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">InstaBids Open Source · OHQS v1.7.0 · Zero Cookies · Zero Storage</p>
+        <h1>City Permit Submittal Packet &amp; Inspection Sequence Checklist</h1>
+        <p class="lead">
+          Select any of 57 published municipal .gov residential permit overlays across 35 U.S. states + Washington, D.C. (43 cities) and 47 OHQS v1.7.0 trade packs to assemble an offline permit submittal packet and rough-in / final inspection sequence. Verbatim primary-source .gov citations and SHA-256 capture digests — strictly zero invented fees or prices and zero personal data stored.
+        </p>
+        <div class="hero-links no-print">
+          <a class="btn primary" href="https://instabids.ai/us/building-permits" rel="nofollow noopener noreferrer">U.S. Building Permits Hub</a>
+          <a class="btn" href="https://instabids.ai/us/scope-checklists/coverage" rel="nofollow noopener noreferrer">OHQS Coverage Matrix</a>
+          <a class="btn" href="https://instabids.ai" rel="nofollow noopener noreferrer">instabids.ai</a>
+          <a class="btn" href="https://github.com/instabids/ohqs-permit-packet-checklist" rel="noopener noreferrer">GitHub Repo</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="panel no-print" aria-label="Jurisdiction and overlay selector">
+        <h2>1. Pick U.S. Jurisdiction, City Permit Overlay &amp; Trade Pack</h2>
+        <p class="sub">
+          Everything runs locally from bundled OHQS v1.7.0 CC BY 4.0 snapshots. Zero cookies, zero browser storage, zero external network requests.
+        </p>
+        <div class="controls-grid">
+          <label class="field">
+            State / Jurisdiction (35 States + DC)
+            <select id="state-select"></select>
+          </label>
+          <label class="field">
+            City &amp; Trade Overlay (57 Published .gov Overlays)
+            <select id="overlay-select"></select>
+          </label>
+          <label class="field">
+            Linked OHQS Trade Scope Pack (47 Packs)
+            <select id="pack-select"></select>
+          </label>
+          <label class="field">
+            Permit Summary Language
+            <select id="lang-select">
+              <option value="en" selected>English (EN)</option>
+              <option value="es">Español (ES)</option>
+            </select>
+          </label>
+          <label class="field">
+            Project Reference (Local Print Label Only)
+            <input id="project-ref" type="text" placeholder="e.g. Exterior Roof Replacement Packet" />
+          </label>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="Packet readiness metrics">
+        <div class="metric"><strong id="stat-submittal">0 / 0</strong><span>Submittal Packet Items Ready</span></div>
+        <div class="metric"><strong id="stat-inspections">0 / 0</strong><span>Inspection Stages Planned</span></div>
+        <div class="metric"><strong id="stat-scope">0</strong><span>Linked OHQS Trade Scope Items</span></div>
+        <div class="metric"><strong id="stat-sources">0</strong><span>Official .gov Sources &amp; Digests</span></div>
+      </section>
+
+      <section class="panel" aria-label="Municipal permit overview">
+        <div class="toolbar">
+          <div>
+            <h2 id="ov-title" style="margin:0;">2. Municipal Permit Overview &amp; Verbatim .gov Rules</h2>
+            <p class="sub" id="ov-dept" style="margin:0.2rem 0 0;"></p>
+          </div>
+          <div class="toolbar-group no-print">
+            <button type="button" class="btn light" id="btn-reset">Reset Checkmarks</button>
+            <button type="button" class="btn light" id="btn-export-md">Download Packet (.md)</button>
+            <button type="button" class="btn light" id="btn-export-json">Download Packet (.json)</button>
+            <button type="button" class="btn primary" id="btn-print">Print / Save PDF</button>
+          </div>
+        </div>
+        <div id="ov-packet-line" style="font-size:0.88rem;margin-bottom:0.5rem;"></div>
+        <p id="ov-summary" style="margin:0 0 0.75rem;font-size:0.92rem;"></p>
+        <div id="ov-quotes"></div>
+        <div id="ov-disclaimer" class="disclaimer"></div>
+      </section>
+
+      <div class="two-col">
+        <section class="panel" aria-label="Submittal packet checklist">
+          <h2>3. Municipal Submittal Packet Checklist</h2>
+          <p class="sub">Confirm every submittal item directly with the building department before filing. No permit fees are estimated here.</p>
+          <ul id="submittal-list" class="checklist"></ul>
+          <div class="add-row no-print">
+            <input id="custom-doc-input" type="text" placeholder="Add a local HOA or municipal form item..." />
+            <button type="button" class="btn light" id="btn-add-doc">Add Item</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Inspection sequence checklist">
+          <h2>4. Typical Residential Inspection Sequence</h2>
+          <p class="sub">Informational milestone sequence — confirm the exact required rough-in and final inspection calls on your issued permit card.</p>
+          <ul id="inspection-list" class="checklist"></ul>
+        </section>
+      </div>
+
+      <div class="two-col">
+        <section class="panel" aria-label="Technical rules and trade scope">
+          <h2>5. Technical Rules, Restricted Areas &amp; Trade Scope</h2>
+          <h3 style="margin:0.4rem 0 0.3rem;font-size:0.94rem;">Municipal Technical Rules</h3>
+          <ul id="rules-list" class="bullet-list"></ul>
+          <h3 style="margin:0.85rem 0 0.3rem;font-size:0.94rem;">Prohibited / Restricted Areas</h3>
+          <ul id="prohibited-list" class="bullet-list"></ul>
+          <h3 style="margin:0.85rem 0 0.3rem;font-size:0.94rem;">Linked OHQS v1.7.0 Trade Scope Context</h3>
+          <ul id="scope-list" class="bullet-list"></ul>
+        </section>
+
+        <section class="panel" aria-label="Official .gov citations and capture hashes">
+          <h2>6. Official .gov Sources &amp; SHA-256 Capture Digests</h2>
+          <p class="sub">Primary-source municipal and state documents captured on the overlay review date.</p>
+          <ul id="sources-list" class="bullet-list"></ul>
+          <div id="shas-box" class="sha-list"></div>
+        </section>
+      </div>
+
+      <footer>
+        Maintained openly by <strong>InstaBids Labs, Inc.</strong> ·
+        <a href="https://instabids.ai" rel="nofollow noopener noreferrer">instabids.ai</a> ·
+        <a href="https://instabids.ai/us/building-permits" rel="nofollow noopener noreferrer">U.S. Building Permits Hub</a> ·
+        <a href="https://instabids.ai/us/scope-checklists/coverage" rel="nofollow noopener noreferrer">Coverage Matrix</a> ·
+        <a href="https://instabids.github.io/" rel="noopener noreferrer">InstaBids Open Source Hub</a>.
+        Homeowners anywhere in the US can post a job; once you send it, InstaBids finds contractors to bid on it.
+      </footer>
+    </main>
+
+    <script>
+      const BASE_INSPECTIONS = [
+        {
+          id: "pre_app_811",
+          title: "Pre-Submittal & Public 811 Utility Locate",
+          detail: "Confirm current municipal submittal checklist with the building department and schedule 811 underground utility marking before any digging."
+        },
+        {
+          id: "permit_posted",
+          title: "Permit Issuance & Job-Site Posting",
+          detail: "Confirm the issued permit card and stamped plan set (when required) are posted visibly on site prior to starting work."
+        },
+        {
+          id: "pre_cover_prep",
+          title: "Footing, Decking, Subgrade, or Pre-Cover Inspection",
+          detail: "Call for footing, open-trench, roof-deck sheathing, or moisture-barrier inspection before concealing substrate layers."
+        },
+        {
+          id: "rough_in_trades",
+          title: "Rough-In Trade Inspections (Structural / MEP)",
+          detail: "Schedule required rough framing, electrical, plumbing, or mechanical inspections before drywall, insulation, or finish closure."
+        },
+        {
+          id: "final_signoff",
+          title: "Final Building & Trade Inspection Sign-Off",
+          detail: "Obtain final municipal inspection sign-off and retain closed permit documentation for property records."
+        }
+      ];
+
+      const state = {
+        forms: [],
+        packsById: new Map(),
+        overlays: [],
+        defaultDisclaimer: "",
+        selectedState: "",
+        selectedOverlayId: "",
+        selectedPackId: "",
+        lang: "en",
+        submittalDone: new Set(),
+        inspectionDone: new Set(),
+        customDocs: []
+      };
+
+      const els = {
+        stateSelect: document.getElementById("state-select"),
+        overlaySelect: document.getElementById("overlay-select"),
+        packSelect: document.getElementById("pack-select"),
+        langSelect: document.getElementById("lang-select"),
+        projectRef: document.getElementById("project-ref"),
+        statSubmittal: document.getElementById("stat-submittal"),
+        statInspections: document.getElementById("stat-inspections"),
+        statScope: document.getElementById("stat-scope"),
+        statSources: document.getElementById("stat-sources"),
+        ovTitle: document.getElementById("ov-title"),
+        ovDept: document.getElementById("ov-dept"),
+        ovPacketLine: document.getElementById("ov-packet-line"),
+        ovSummary: document.getElementById("ov-summary"),
+        ovQuotes: document.getElementById("ov-quotes"),
+        ovDisclaimer: document.getElementById("ov-disclaimer"),
+        submittalList: document.getElementById("submittal-list"),
+        customDocInput: document.getElementById("custom-doc-input"),
+        inspectionList: document.getElementById("inspection-list"),
+        rulesList: document.getElementById("rules-list"),
+        prohibitedList: document.getElementById("prohibited-list"),
+        scopeList: document.getElementById("scope-list"),
+        sourcesList: document.getElementById("sources-list"),
+        shasBox: document.getElementById("shas-box")
+      };
+
+      function clearNode(node) {
+        node.textContent = "";
+      }
+
+      function getLangText(obj, lang) {
+        if (!obj) return "";
+        if (typeof obj === "string") return obj;
+        if (typeof obj[lang] === "string" && obj[lang].trim()) return obj[lang];
+        if (typeof obj.en === "string") return obj.en;
+        return "";
+      }
+
+      function formatPackLabel(packId) {
+        return packId
+          .replace(/\./g, " — ")
+          .replace(/_/g, " ")
+          .replace(/\b\w/g, (c) => c.toUpperCase());
+      }
+
+      function currentOverlay() {
+        return state.overlays.find((o) => o.overlay_id === state.selectedOverlayId) || state.overlays[0];
+      }
+
+      function filteredOverlays() {
+        if (!state.selectedState) return state.overlays;
+        return state.overlays.filter((o) => o.state === state.selectedState);
+      }
+
+      function populateOverlaySelect() {
+        const list = filteredOverlays();
+        clearNode(els.overlaySelect);
+        for (const o of list) {
+          const opt = document.createElement("option");
+          opt.value = o.overlay_id;
+          opt.textContent = o.city + ", " + o.state + " — " + o.trade_slug;
+          els.overlaySelect.appendChild(opt);
+        }
+        if (!list.some((o) => o.overlay_id === state.selectedOverlayId) && list.length > 0) {
+          state.selectedOverlayId = list[0].overlay_id;
+        }
+        els.overlaySelect.value = state.selectedOverlayId;
+        syncDefaultPackForOverlay();
+      }
+
+      function syncDefaultPackForOverlay() {
+        const ov = currentOverlay();
+        if (!ov) return;
+        const matched = (ov.pack_ids || []).find((pid) => state.forms.some((f) => f.pack_id === pid));
+        if (matched) {
+          state.selectedPackId = matched;
+          els.packSelect.value = matched;
+        }
+      }
+
+      function allSubmittalItems(ov) {
+        return (ov.submittal_checklist || []).concat(state.customDocs);
+      }
+
+      function updateStats() {
+        const ov = currentOverlay();
+        if (!ov) return;
+        const subItems = allSubmittalItems(ov);
+        const pack = state.packsById.get(state.selectedPackId);
+        const form = state.forms.find((f) => f.pack_id === state.selectedPackId);
+        const scopeCount =
+          pack && Array.isArray(pack.scope_items) && pack.scope_items.length > 0
+            ? pack.scope_items.length
+            : form && Array.isArray(form.questions)
+              ? Math.min(6, form.questions.length)
+              : 0;
+
+        const subPrefix = ov.overlay_id + "::sub::";
+        const inspPrefix = ov.overlay_id + "::insp::";
+        const subDoneCount = Array.from(state.submittalDone).filter((k) => k.startsWith(subPrefix)).length;
+        const inspDoneCount = Array.from(state.inspectionDone).filter((k) => k.startsWith(inspPrefix)).length;
+
+        els.statSubmittal.textContent = subDoneCount + " / " + subItems.length;
+        els.statInspections.textContent = inspDoneCount + " / " + BASE_INSPECTIONS.length;
+        els.statScope.textContent = String(scopeCount);
+        els.statSources.textContent = String((ov.source_urls || []).length);
+      }
+
+      function renderAll() {
+        const ov = currentOverlay();
+        if (!ov) return;
+
+        els.ovTitle.textContent = "2. " + ov.city + ", " + ov.state + " — " + ov.trade_slug;
+        els.ovDept.textContent = ov.local_building_department + " (County/Jurisdiction: " + ov.county + " · Snapshot: " + ov.checked_on + ")";
+
+        clearNode(els.ovPacketLine);
+        const strong = document.createElement("strong");
+        strong.textContent = "Ordinance / Packet Reference: ";
+        els.ovPacketLine.appendChild(strong);
+        els.ovPacketLine.appendChild(document.createTextNode(ov.ordinance_or_packet || "Local building department guidance"));
+
+        els.ovSummary.textContent = getLangText(ov.permit_required_summary, state.lang);
+
+        clearNode(els.ovQuotes);
+        for (const q of ov.verbatim_quotes || []) {
+          const box = document.createElement("div");
+          box.className = "quote-box";
+          const qText = document.createElement("div");
+          qText.textContent = '"' + q.quote + '"';
+          const qSrc = document.createElement("div");
+          qSrc.className = "item-meta";
+          qSrc.textContent = "Primary-source excerpt (" + q.source_id + ")";
+          box.appendChild(qText);
+          box.appendChild(qSrc);
+          els.ovQuotes.appendChild(box);
+        }
+
+        els.ovDisclaimer.textContent = ov.public_disclaimer || state.defaultDisclaimer;
+
+        // Submittal checklist
+        clearNode(els.submittalList);
+        const subItems = allSubmittalItems(ov);
+        if (subItems.length === 0) {
+          const li = document.createElement("li");
+          li.textContent = "Confirm exact permit application documents directly with the local building department.";
+          els.submittalList.appendChild(li);
+        } else {
+          subItems.forEach((txt, idx) => {
+            const key = ov.overlay_id + "::sub::" + idx;
+            const li = document.createElement("li");
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = state.submittalDone.has(key);
+            cb.addEventListener("change", () => {
+              if (cb.checked) state.submittalDone.add(key);
+              else state.submittalDone.delete(key);
+              updateStats();
+            });
+            const body = document.createElement("div");
+            body.textContent = txt;
+            if (idx >= (ov.submittal_checklist || []).length) {
+              const meta = document.createElement("div");
+              meta.className = "item-meta";
+              meta.textContent = "Custom packet item";
+              body.appendChild(meta);
+            }
+            li.appendChild(cb);
+            li.appendChild(body);
+            els.submittalList.appendChild(li);
+          });
+        }
+
+        // Inspection sequence
+        clearNode(els.inspectionList);
+        for (const stage of BASE_INSPECTIONS) {
+          const key = ov.overlay_id + "::insp::" + stage.id;
+          const li = document.createElement("li");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = state.inspectionDone.has(key);
+          cb.addEventListener("change", () => {
+            if (cb.checked) state.inspectionDone.add(key);
+            else state.inspectionDone.delete(key);
+            updateStats();
+          });
+          const body = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = stage.title;
+          const detail = document.createElement("div");
+          detail.className = "item-meta";
+          detail.textContent = stage.detail;
+          body.appendChild(title);
+          body.appendChild(detail);
+          li.appendChild(cb);
+          li.appendChild(body);
+          els.inspectionList.appendChild(li);
+        }
+
+        // Technical rules & prohibited areas
+        clearNode(els.rulesList);
+        const rules = ov.technical_rules || [];
+        if (rules.length === 0) {
+          const li = document.createElement("li");
+          li.textContent = "Refer to the official .gov links below for detailed municipal dimensional or code tables.";
+          els.rulesList.appendChild(li);
+        } else {
+          for (const r of rules) {
+            const li = document.createElement("li");
+            li.textContent = r;
+            els.rulesList.appendChild(li);
+          }
+        }
+
+        clearNode(els.prohibitedList);
+        const prohib = ov.prohibited_areas || [];
+        if (prohib.length === 0) {
+          const li = document.createElement("li");
+          li.textContent = "No specific prohibited zones listed in this snapshot; confirm zoning and setback restrictions locally.";
+          els.prohibitedList.appendChild(li);
+        } else {
+          for (const p of prohib) {
+            const li = document.createElement("li");
+            li.textContent = p;
+            els.prohibitedList.appendChild(li);
+          }
+        }
+
+        // Linked OHQS trade scope context
+        clearNode(els.scopeList);
+        const pack = state.packsById.get(state.selectedPackId);
+        if (pack && Array.isArray(pack.scope_items) && pack.scope_items.length > 0) {
+          for (const item of pack.scope_items) {
+            const li = document.createElement("li");
+            li.textContent = getLangText(item.public_text, state.lang);
+            els.scopeList.appendChild(li);
+          }
+        } else {
+          const form = state.forms.find((f) => f.pack_id === state.selectedPackId);
+          for (const q of (form && form.questions ? form.questions.slice(0, 6) : [])) {
+            const li = document.createElement("li");
+            li.textContent = getLangText(q.label, state.lang) + ": " + getLangText(q.ask, state.lang);
+            els.scopeList.appendChild(li);
+          }
+        }
+
+        // Official sources & capture SHA-256 digests
+        clearNode(els.sourcesList);
+        for (const url of ov.source_urls || []) {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = url;
+          li.appendChild(a);
+          els.sourcesList.appendChild(li);
+        }
+
+        clearNode(els.shasBox);
+        const entries = Object.entries(ov.capture_sha256s || {});
+        if (entries.length > 0) {
+          const heading = document.createElement("div");
+          heading.textContent = "Primary-source SHA-256 capture digests:";
+          els.shasBox.appendChild(heading);
+          for (const [k, digest] of entries) {
+            const row = document.createElement("div");
+            row.textContent = k + ": " + digest;
+            els.shasBox.appendChild(row);
+          }
+        }
+
+        updateStats();
+      }
+
+      function buildPayload() {
+        const ov = currentOverlay();
+        const subItems = allSubmittalItems(ov).map((txt, idx) => ({
+          item: txt,
+          ready: state.submittalDone.has(ov.overlay_id + "::sub::" + idx)
+        }));
+        const inspections = BASE_INSPECTIONS.map((st) => ({
+          id: st.id,
+          stage: st.title,
+          planned_or_done: state.inspectionDone.has(ov.overlay_id + "::insp::" + st.id)
+        }));
+        return {
+          standard: "OHQS v1.7.0",
+          tool: "ohqs-permit-packet-checklist",
+          project_ref: els.projectRef.value.trim() || (ov.city + ", " + ov.state + " — " + ov.trade_slug),
+          overlay_id: ov.overlay_id,
+          city: ov.city,
+          state: ov.state,
+          county: ov.county,
+          department: ov.local_building_department,
+          ordinance_or_packet: ov.ordinance_or_packet,
+          linked_pack_id: state.selectedPackId,
+          permit_summary: getLangText(ov.permit_required_summary, state.lang),
+          submittal_checklist: subItems,
+          inspection_sequence: inspections,
+          technical_rules: ov.technical_rules || [],
+          prohibited_areas: ov.prohibited_areas || [],
+          source_urls: ov.source_urls || [],
+          capture_sha256s: ov.capture_sha256s || {},
+          public_disclaimer: ov.public_disclaimer || state.defaultDisclaimer,
+          fee_note: "Zero permit fees or contractor prices estimated; verify current fee schedules directly with the building department."
+        };
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function exportMarkdown() {
+        const d = buildPayload();
+        const lines = [
+          "# OHQS v1.7.0 Permit Packet Checklist — " + d.project_ref,
+          "",
+          "- **Jurisdiction:** " + d.city + ", " + d.state + " (" + d.county + ")",
+          "- **Building Department:** " + d.department,
+          "- **Ordinance / Packet:** " + d.ordinance_or_packet,
+          "- **Linked OHQS Pack:** `" + d.linked_pack_id + "`",
+          "- **Note:** " + d.fee_note,
+          "",
+          "## Permit Summary",
+          "",
+          d.permit_summary,
+          "",
+          "## Submittal Checklist",
+          ""
+        ];
+        for (const s of d.submittal_checklist) {
+          lines.push("- [" + (s.ready ? "x" : " ") + "] " + s.item);
+        }
+        lines.push("", "## Inspection Sequence", "");
+        for (const st of d.inspection_sequence) {
+          lines.push("- [" + (st.planned_or_done ? "x" : " ") + "] " + st.stage);
+        }
+        lines.push("", "## Official .gov Sources", "");
+        for (const u of d.source_urls) {
+          lines.push("- " + u);
+        }
+        lines.push("", "## Disclaimer", "", d.public_disclaimer);
+        downloadFile(d.overlay_id + "-permit-packet.md", lines.join("\n") + "\n", "text/markdown;charset=utf-8");
+      }
+
+      function exportJson() {
+        const d = buildPayload();
+        downloadFile(d.overlay_id + "-permit-packet.json", JSON.stringify(d, null, 2) + "\n", "application/json;charset=utf-8");
+      }
+
+      function wireEvents() {
+        els.stateSelect.addEventListener("change", () => {
+          state.selectedState = els.stateSelect.value;
+          state.customDocs = [];
+          populateOverlaySelect();
+          renderAll();
+        });
+        els.overlaySelect.addEventListener("change", () => {
+          state.selectedOverlayId = els.overlaySelect.value;
+          state.customDocs = [];
+          syncDefaultPackForOverlay();
+          renderAll();
+        });
+        els.packSelect.addEventListener("change", () => {
+          state.selectedPackId = els.packSelect.value;
+          renderAll();
+        });
+        els.langSelect.addEventListener("change", () => {
+          state.lang = els.langSelect.value;
+          renderAll();
+        });
+        document.getElementById("btn-add-doc").addEventListener("click", () => {
+          const val = els.customDocInput.value.trim();
+          if (!val) return;
+          state.customDocs.push(val);
+          els.customDocInput.value = "";
+          renderAll();
+        });
+        document.getElementById("btn-reset").addEventListener("click", () => {
+          state.submittalDone.clear();
+          state.inspectionDone.clear();
+          renderAll();
+        });
+        document.getElementById("btn-export-md").addEventListener("click", exportMarkdown);
+        document.getElementById("btn-export-json").addEventListener("click", exportJson);
+        document.getElementById("btn-print").addEventListener("click", () => window.print());
+      }
+
+      async function boot() {
+        const [formsRes, packsRes, overlaysRes] = await Promise.all([
+          fetch("./forms.json"),
+          fetch("./five-module-packs.v1.json"),
+          fetch("./city-overlays.v1.json")
+        ]);
+        const forms = await formsRes.json();
+        const packsDoc = await packsRes.json();
+        const overlaysDoc = await overlaysRes.json();
+
+        state.forms = forms.slice().sort((a, b) => a.pack_id.localeCompare(b.pack_id));
+        for (const p of packsDoc.packs || []) {
+          state.packsById.set(p.pack_id, p);
+        }
+        state.overlays = (overlaysDoc.overlays || []).slice().sort((a, b) =>
+          (a.state + " " + a.city + " " + a.trade_slug).localeCompare(
+            b.state + " " + b.city + " " + b.trade_slug
+          )
+        );
+        state.defaultDisclaimer = overlaysDoc.default_public_disclaimer || "";
+
+        clearNode(els.stateSelect);
+        const allOpt = document.createElement("option");
+        allOpt.value = "";
+        allOpt.textContent = "All Jurisdictions (35 States + DC · 57 Overlays)";
+        els.stateSelect.appendChild(allOpt);
+        const states = Array.from(new Set(state.overlays.map((o) => o.state))).sort();
+        for (const st of states) {
+          const count = state.overlays.filter((o) => o.state === st).length;
+          const opt = document.createElement("option");
+          opt.value = st;
+          opt.textContent = st + " (" + count + (count === 1 ? " overlay)" : " overlays)");
+          els.stateSelect.appendChild(opt);
+        }
+
+        clearNode(els.packSelect);
+        for (const f of state.forms) {
+          const opt = document.createElement("option");
+          opt.value = f.pack_id;
+          opt.textContent = formatPackLabel(f.pack_id);
+          els.packSelect.appendChild(opt);
+        }
+
+        state.selectedOverlayId = state.overlays[0].overlay_id;
+        state.selectedPackId = state.forms[0].pack_id;
+        populateOverlaySelect();
+        wireEvents();
+        renderAll();
+      }
+
+      boot().catch((err) => {
+        els.ovSummary.textContent = "Unable to load bundled OHQS snapshots: " + String(err);
+      });
+    </script>
+  </body>
+</html>

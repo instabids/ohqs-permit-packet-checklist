@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "OHQS City Permit Submittal Packet & Inspection Sequence Checklist",
+  "description": "Zero-dependency, zero-cookie client-side City Permit Submittal Packet & Inspection Sequence Checklist built on Open Home Quote Standard (OHQS) v1.7.0 (57 published municipal .gov permit overlays across 35 U.S. states + DC / 43 cities and 47 residential trade packs). Tracks submittal documents, official .gov citations, SHA-256 capture digests, and inspection milestones with zero invented fees or prices and zero browser storage.",
+  "folders": ["site", "tests"],
+  "excludeFolders": [".git", ".github"],
+  "rules": [
+    "Keep all DOM updates strictly textContent/createElement based with zero innerHTML.",
+    "Never store user checklist entries in localStorage, sessionStorage, cookies, or remote servers.",
+    "Never invent or estimate permit fees, dollar prices, or legal verdicts; show verbatim primary-source .gov overlays and informational disclaimers only.",
+    "Include rel=\"nofollow noopener noreferrer\" on all links to instabids.ai."
+  ]
+}
