@@ -5,9 +5,9 @@
 
 > **Live Utility:** [instabids.github.io/ohqs-permit-packet-checklist](https://instabids.github.io/ohqs-permit-packet-checklist/)
 
-A zero-dependency, zero-cookie, 100% client-side **City Permit Submittal Packet & Inspection Sequence Checklist** built on **Open Home Quote Standard (OHQS) `v1.11.0`**.
+A zero-dependency, zero-cookie, 100% client-side **City Permit Submittal Packet & Inspection Sequence Checklist** built on **Open Home Quote Standard (OHQS) `v1.11.1`**.
 
-Homeowners, contractors, HOA boards, and AI assistants can pick any of the **75 published municipal `.gov` permit overlays across 45 U.S. states + Washington, D.C. (`61` cities)** alongside all **59 OHQS `v1.11.0` residential trade packs** to organize a complete pre-submittal packet and inspection sequence offline.
+Homeowners, contractors, HOA boards, and AI assistants can pick any of the **75 published municipal `.gov` permit overlays across 45 U.S. states + Washington, D.C. (`61` cities)** alongside all **59 OHQS `v1.11.1` residential trade packs** to organize a complete pre-submittal packet and inspection sequence offline.
 
 ## Key Capabilities
 
@@ -40,4 +40,4 @@ python3 -m http.server 8080 --directory site
 ## License
 
 - Application code & validation tests: [MIT License](LICENSE) — © 2026 InstaBids Labs, Inc.
-- Bundled OHQS `v1.11.0` public snapshots (`site/*.json`): [CC BY 4.0](DATA-LICENSE.md)
+- Bundled OHQS `v1.11.1` public snapshots (`site/*.json`): [CC BY 4.0](DATA-LICENSE.md)
